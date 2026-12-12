@@ -442,8 +442,8 @@ var Q=[
 var PASS=12; /* score minimum pour débloquer la newsletter corrigée */
 var root=document.getElementById("qz"),order,idx,score,miss,done;
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function start(){order=Q.map(function(_,i){return i});idx=0;score=0;miss=[];ask()}
-function ask(){
+function start(f){order=Q.map(function(_,i){return i});idx=0;score=0;miss=[];ask(f)}
+function ask(f){
   var i=order[idx],q=Q[i],opts=shuf([q[2]].concat(q[3])),answered=false;
   root.innerHTML='';
   var bar=el("div","qbar");bar.appendChild(el("span","","Question "+(idx+1)+" sur 15"));bar.appendChild(el("span","","Score : "+score));
@@ -470,10 +470,10 @@ function ask(){
       fb.appendChild(f);
       ok.textContent=idx<14?"Question suivante":"Voir mon résultat";ok.focus();
       mi.style.width=((idx+1)/15*100)+"%";
-    }else{idx++;if(idx<15)ask();else end()}};
+    }else{idx++;if(idx<15)ask(true);else end()}};
   card.appendChild(fs);card.appendChild(fb);card.appendChild(act);
   root.appendChild(bar);root.appendChild(m);root.appendChild(card);
-  lg.tabIndex=-1;
+  lg.tabIndex=-1;if(f)lg.focus();
 }
 function end(){
   root.innerHTML='';
@@ -497,8 +497,8 @@ function end(){
     '<a class="btn" href="https://view.genially.com/6b1c573a536d0ca4ad30062c">Ouvrir la newsletter corrigée</a>';
     c.appendChild(w);
   }
-  var act=el("div","qact"),b=el("button","qbtn","Recommencer");b.type="button";b.onclick=start;act.appendChild(b);c.appendChild(act);
-  root.appendChild(c);
+  var act=el("div","qact"),b=el("button","qbtn","Recommencer");b.type="button";b.onclick=function(){start(true)};act.appendChild(b);c.appendChild(act);
+  c.tabIndex=-1;c.setAttribute("aria-label","Résultat du quiz");root.appendChild(c);c.focus();
 }
 start();
 })();
